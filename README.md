@@ -83,7 +83,7 @@ Key 用 Windows DPAPI 加密后存在 `%APPDATA%\WereadHelper\config.json`，只
 
 ## 打包版
 
-`dist\` 里的产物是 v1.1 打的（判断还在用 Flash），**需要时运行 `scripts\打包exe.ps1` 重新生成**；
+`dist\` 是 `scripts\打包exe.ps1` 的产物目录，不进 git；若里面的 exe 与当前源码版本不一致，**运行 `scripts\打包exe.ps1` 重新生成**；
 单文件 exe 约 30 MB，便携版是解压即用的 zip。没有代码签名，首次运行 Windows 会提示
 「已保护你的电脑」→ 更多信息 → 仍要运行。
 
