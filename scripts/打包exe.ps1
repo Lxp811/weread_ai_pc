@@ -17,6 +17,14 @@ if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
     $python = $found
 }
 
+# 打包解释器必须能 import PIL，否则产物缺 Pillow，exe 的截图/识图全不可用
+& $python -c "import PIL" | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "==> 当前 Python 缺少 Pillow，先安装" -ForegroundColor Yellow
+    & $python -m pip install pillow
+    if ($LASTEXITCODE -ne 0) { throw "打包用的 Python 缺少 Pillow 且自动安装失败，产物将无法截图" }
+}
+
 & $python -m pip install --upgrade pyinstaller
 if ($LASTEXITCODE -ne 0) { throw "PyInstaller 安装失败" }
 
@@ -31,6 +39,11 @@ Write-Host "==> 便携文件夹版" -ForegroundColor Cyan
     --name "微信读书答题助手" --icon "$icon" `
     --distpath ".build\portable" --workpath ".build\pj_onedir" --specpath .build `
     weread_helper.py
+
+# 产物守卫：warn 文件出现 missing PIL 说明依赖没打进去，宁可失败也不发布坏 exe
+if (Select-String -Path ".build\pj_onefile\*\warn-*.txt",".build\pj_onedir\*\warn-*.txt" -Pattern "missing module named PIL\b" -Quiet) {
+    throw "产物缺少 Pillow（见 .build 下 warn 文件），已中止发布"
+}
 
 $zip = "dist\微信读书答题助手-便携版.zip"
 if (Test-Path $zip) { Remove-Item $zip -Force }
