@@ -1,7 +1,7 @@
 @echo off
 setlocal
 title 微信读书答题助手（调试模式）
-cd /d "%~dp0"
+cd /d "%~dp0.."
 echo 调试模式：出错信息会显示在这个窗口里。
 echo 关闭本窗口即退出程序。
 echo.
@@ -33,7 +33,7 @@ if not defined PY (
   exit /b 1
 )
 
-"%PY%" "%~dp0weread_helper.py"
+"%PY%" "%~dp0..\weread_helper.py"
 echo.
 echo 程序已退出，退出码 %errorlevel%
 pause

@@ -1,7 +1,7 @@
 @echo off
 setlocal
 title 微信读书答题助手
-cd /d "%~dp0"
+cd /d "%~dp0.."
 set "PY="
 
 set "CAND=%USERPROFILE%\.dsh\dsh-runtimes\dsh-primary-runtime\dependencies\python\pythonw.exe"
@@ -24,7 +24,7 @@ if not defined PY (
   exit /b 1
 )
 
-start "" "%PY%" "%~dp0weread_helper.py"
+start "" "%PY%" "%~dp0..\weread_helper.py"
 exit /b 0
 
 :try_local

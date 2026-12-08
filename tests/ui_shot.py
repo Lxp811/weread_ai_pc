@@ -28,7 +28,7 @@ def main() -> None:
         w, h = root.winfo_width(), root.winfo_height()
         from PIL import ImageGrab
         img = ImageGrab.grab(bbox=(x - 2, y - 2, x + w + 2, y + h + 2))
-        path = Path(__file__).resolve().parent.parent / name
+        path = Path(__file__).resolve().parent.parent / "assets" / name
         img.save(path)
         shots.append(path)
 

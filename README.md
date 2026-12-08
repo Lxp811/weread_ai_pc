@@ -6,7 +6,7 @@
 思路同 [XiaoyuZhuang/weread](https://github.com/XiaoyuZhuang/weread)（安卓悬浮窗版），这里是 Windows 桌面版：
 截图用 Pillow，界面用 tkinter，**只依赖 Python 标准库 + Pillow**。
 
-![界面](preview_answer.png)
+![界面](assets/preview_answer.png)
 
 ## 三步流程（v1.3）
 
@@ -69,10 +69,10 @@ v1.4 让它先用一行（≤40 字）写依据，再给答案。用 34 道题�
 
 ```powershell
 pip install pillow
-.\启动答题助手.bat
+.\scripts\启动答题助手.bat
 ```
 
-1. 双击 `启动答题助手.bat`（想看报错用 `调试启动.bat`）
+1. 双击 `scripts\启动答题助手.bat`（想看报错用 `scripts\调试启动.bat`）
 2. 右下角「设置 ▾」填 **DeepSeek API Key** → 保存
 3. 点「测试 API」，能显示「第 1 个 · 北京」就说明通了
 4. 点「选择区域」，框住微信读书的题干 + 全部选项（松手即保存，只框一次）
@@ -83,7 +83,7 @@ Key 用 Windows DPAPI 加密后存在 `%APPDATA%\WereadHelper\config.json`，只
 
 ## 打包版
 
-`dist\` 里的产物是 v1.1 打的（判断还在用 Flash），**需要时运行 `打包exe.ps1` 重新生成**；
+`dist\` 里的产物是 v1.1 打的（判断还在用 Flash），**需要时运行 `scripts\打包exe.ps1` 重新生成**；
 单文件 exe 约 30 MB，便携版是解压即用的 zip。没有代码签名，首次运行 Windows 会提示
 「已保护你的电脑」→ 更多信息 → 仍要运行。
 

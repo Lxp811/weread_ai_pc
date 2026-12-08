@@ -1,8 +1,9 @@
 ﻿# 重新打包 exe（需要 Python 3.10+，第一次会联网装 PyInstaller）
-# 用法：在 weread_pc 目录下执行  powershell -ExecutionPolicy Bypass -File .\打包exe.ps1
+# 用法：在 weread_pc 目录下执行  powershell -ExecutionPolicy Bypass -File .\scripts\打包exe.ps1
 
 $ErrorActionPreference = "Stop"
-Set-Location $PSScriptRoot
+Set-Location (Join-Path $PSScriptRoot "..")
+$icon = (Resolve-Path (Join-Path $PSScriptRoot "..\assets\app.ico")).Path
 
 $python = "python"
 if (-not (Get-Command python -ErrorAction SilentlyContinue)) {
@@ -21,13 +22,13 @@ if ($LASTEXITCODE -ne 0) { throw "PyInstaller 安装失败" }
 
 Write-Host "==> 单文件版" -ForegroundColor Cyan
 & $python -m PyInstaller --noconfirm --clean --onefile --windowed `
-    --name "微信读书答题助手" --icon "app.ico" `
+    --name "微信读书答题助手" --icon "$icon" `
     --distpath dist --workpath ".build\pj_onefile" --specpath .build `
     weread_helper.py
 
 Write-Host "==> 便携文件夹版" -ForegroundColor Cyan
 & $python -m PyInstaller --noconfirm --clean --onedir --windowed `
-    --name "微信读书答题助手" --icon "app.ico" `
+    --name "微信读书答题助手" --icon "$icon" `
     --distpath ".build\portable" --workpath ".build\pj_onedir" --specpath .build `
     weread_helper.py
 
