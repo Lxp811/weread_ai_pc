@@ -10,7 +10,11 @@ __pycache__/
 venv/
 
 # 运行时配置（内含 DPAPI 加密的 API Key，不进 git）
+# helper.log / corrections.json / knowledge_cards.json 平时在 %APPDATA%，防止 WEREAD_HELPER_HOME 指到仓库时误提交
 config.json
+helper.log
+corrections.json
+knowledge_cards.json
 *.tmp
 
 # 编辑器 / 系统
